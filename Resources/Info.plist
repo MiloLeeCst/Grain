@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>local.milo.Xiaoman</string>
+<key>CFBundleName</key><string>Grain</string>
+<key>CFBundleDisplayName</key><string>Grain</string>
+<key>CFBundleExecutable</key><string>Xiaoman</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>CFBundleVersion</key><string>7</string>
+<key>CFBundleShortVersionString</key><string>2.0.1</string>
+<key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+<key>CFBundleLocalizations</key><array><string>zh_CN</string></array>
+<key>LSMinimumSystemVersion</key><string>13.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSPrincipalClass</key><string>NSApplication</string>
+<key>NSHumanReadableCopyright</key><string>Grain · 2026</string>
+<key>NSCalendarsFullAccessUsageDescription</key><string>在 Grain 中只读展示你选择的 Mac 日历日程，不会修改或上传日历。</string>
+<key>NSCalendarsUsageDescription</key><string>在 Grain 中只读展示你选择的 Mac 日历日程。</string>
+</dict></plist>

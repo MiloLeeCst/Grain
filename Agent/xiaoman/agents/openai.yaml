@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grain"
+  short_description: "在本机 Grain 中记账、添加日程和网页收藏，并按需查询个人记录"
+  default_prompt: "用 $xiaoman 查询我今天在 Grain 里记录的收支和日程。"

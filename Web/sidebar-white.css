@@ -1,0 +1,78 @@
+/* Keep the top navigation clear of the macOS window controls. */
+:root {
+  --rail: 78px;
+  --rail-ink: #17181a;
+  --rail-hover: #f7f7f8;
+  --rail-selected: #f1f2f3;
+  --rail-rule: #e4e4e6;
+}
+:root:not([data-theme=dark]) { --bg: #fff; --sidebar: #fff; }
+:root[data-theme=dark] {
+  --rail-ink: var(--text);
+  --rail-rule: var(--line);
+  --rail-hover: var(--soft);
+  --rail-selected: #324346;
+}
+#sidebar {
+  --rail-button: 44px;
+  --rail-gap: 12px;
+  display: grid;
+  grid-template-columns: 100%;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  padding: 0;
+  background: var(--sidebar);
+  border-right: 1px solid var(--rail-rule);
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+#sidebar::-webkit-scrollbar { display: none; }
+#sidebar .brand, #sidebar .local-tag, #sidebar .nav-item > span:not(.nav-count),
+#sidebar .side-search > :is(span,kbd) { display: none; }
+#sidebar .side-search { grid-row: 4; margin: 0 0 16px; }
+#sidebar nav { grid-row: 1; margin-top: 54px; align-items: center; gap: var(--rail-gap); }
+#sidebar .side-end { grid-row: 3; align-self: end; margin: 0 0 12px; }
+#sidebar .side-settings {
+  position: static; display: flex; flex-direction: column-reverse;
+  gap: var(--rail-gap); align-items: center;
+}
+#sidebar :is(.nav-item,.side-search,.side-theme) {
+  position: relative;
+  inset: auto;
+  width: var(--rail-button);
+  height: var(--rail-button);
+  display: grid;
+  place-items: center;
+  flex: none;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--rail-ink);
+  background: transparent;
+  box-shadow: none;
+}
+#sidebar :is(.nav-item,.side-search,.side-theme):hover { background: var(--rail-hover); }
+#sidebar .nav-item.active { background: var(--rail-selected); }
+#sidebar button .glyph { width: 24px; height: 24px; stroke-width: 1.8; fill: none; }
+#sidebar .nav-item[data-page=helper] { margin-bottom: var(--rail-gap); }
+#sidebar .nav-item[data-page=helper]::before {
+  position: absolute; content: ''; width: 27px; height: 1px;
+  bottom: calc(0px - var(--rail-gap)); background: var(--rail-rule);
+}
+#sidebar .nav-item .nav-count:not([hidden]) {
+  position: absolute; display: block; top: 0; right: -2px; margin: 0;
+  min-width: 16px; padding: 0 4px; border-radius: 10px;
+  font-size: 10px; line-height: 16px; letter-spacing: 0;
+  color: var(--sidebar); background: var(--rail-ink);
+  box-shadow: 0 0 0 1.5px var(--sidebar);
+}
+@media (max-height: 590px) {
+  #sidebar {
+    --rail-gap: 7px;
+    --rail-button: 40px;
+
+  }
+}
+
+.grain-mini {width:26px;height:26px;object-fit:cover;border-radius:7px;vertical-align:middle}

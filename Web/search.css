@@ -1,0 +1,28 @@
+.scrim:has(.spot) { align-items:start; padding-top:clamp(42px,13vh,180px) }
+.spot .modal-head { display:none }
+.spot .modal-body { padding:0; display:flex; flex-direction:column }
+.spot-field { display:flex; align-items:center; gap:12px; border-bottom:1px solid var(--line); padding:0 20px; color:var(--accent) }
+.spot-field input { height:65px; font-size:18px; border:0; padding:0; box-shadow:none; color:var(--text) }
+.spot-bottom, .spot-bottom span { display:flex; align-items:center; gap:5px }
+.spot-bottom { background:var(--soft); border-top:1px solid var(--line); color:var(--muted); font-size:12px; padding:11px 21px }
+.spot-bottom span { margin-left:auto }
+.spot :is(.spot-bottom,.spot-field) kbd { background:var(--panel); border:1px solid var(--control-line); padding:2px 6px; border-radius:6px; font-weight:540 }
+.spot-close { display:grid; place-items:center; flex:none; min-width:50px; min-height:40px; margin-right:-8px; border-radius:9px }
+.spot-close kbd { pointer-events:none }
+.spot-close:is(:hover,:focus-visible) kbd { background:var(--soft); color:var(--accent); border-color:var(--accent) }
+#spot-list { padding:4px 10px 11px; max-height:min(62vh,510px); overflow-y:auto; scroll-padding:6px; overscroll-behavior:contain }
+.spot-group h3 { margin:10px 12px 6px; color:var(--muted); font-size:12px; font-weight:520 }
+.spot-group [role=option] { display:flex; align-items:center; gap:11px; border-radius:12px; padding:7px 12px; cursor:pointer }
+.spot-group [aria-selected=true] { background:var(--accent-soft); color:var(--accent) }
+.spot-group i { display:grid; place-items:center; border-radius:10px; background:var(--soft); color:var(--accent); width:33px; height:33px; flex-shrink:0 }
+.spot-group [aria-label],.spot-group span { min-width:0 }
+.spot-group[aria-label=账单] i { color:var(--orange); background:var(--amber-soft) }
+.spot-group[aria-label=账单] i.lg-icon { color:var(--tone); background:color-mix(in srgb,var(--tone) 12%,var(--panel)) }
+.spot-group[aria-label=网页收藏] i { color:var(--sky); background:var(--sky-soft) }
+.spot-group [aria-selected=true] i { background:var(--panel) }
+.spot-group b,.spot-group small,.spot-group kbd { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; display:block }
+.spot-group b { font-size:14px; font-weight:540 }
+.spot-group small { color:var(--muted); margin-top:2px; font-size:12px }
+.spot-group kbd { margin-left:auto; max-width:36%; font-size:12px; flex-shrink:0 }
+.spot .empty { gap:5px; padding:55px 0; font-size:13px }
+.spot .empty h3 { color:var(--text); margin-top:10px }

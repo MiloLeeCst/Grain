@@ -1,0 +1,45 @@
+/* Keep the long issuer list scrollable independently of the form. */
+#lg-account .ac-main { align-items: end; row-gap: 13px; }
+#lg-account .ac-amount { display: flex; min-width: 0; gap: 7px; }
+#lg-account #lg-opening-type { width: 82px; flex: none; }
+#lg-account .ac-days { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+#lg-account .ac-days select { padding-left: 8px; font-size: 13px; }
+#lg-account .ac-exclude {
+  display: flex; align-items: center; width: fit-content; min-height: 40px; gap: 8px;
+  font-size: 13px; cursor: pointer; color: var(--muted);
+}
+#lg-account .ac-exclude:has(:checked) { color: var(--accent); }
+#lg-account .lg-balance-hint { line-height: 1.55; }
+#lg-account .ac-picker { border-top: 1px solid var(--line); padding-top: 13px; gap: 10px; }
+#lg-account .lg-bank-heading { font-weight: 550; }
+#lg-account .lg-search { width: min(218px, 56%); }
+#lg-account .lg-search input { font-weight: 400; }
+#lg-account .ac-groups {
+  display: flex; gap: 2px; min-width: 0; background: var(--soft); border-radius: 10px; padding: 3px;
+}
+#lg-account .ac-groups button {
+  display: inline-flex; justify-content: center; align-items: center; flex: 1 1 auto;
+  min-height: 30px; color: var(--muted); font-size: 13px; border-radius: 8px; white-space: nowrap;
+}
+#lg-account .ac-groups button:hover { color: var(--accent); }
+#lg-account .ac-groups button[aria-pressed=true] {
+  background: var(--panel); color: var(--accent); font-weight: 600; box-shadow: 0 1px 3px #203b3017;
+}
+#lg-account .lg-banks {
+  height: clamp(146px, 31vh, 229px); grid-auto-rows: 70px; align-content: start;
+  overscroll-behavior: contain; scrollbar-width: thin; margin: 0 -3px; padding: 3px;
+}
+#lg-account .lg-banks button { font-size: 12.5px; min-height: 0; gap: 5px; }
+#lg-account .lg-banks img { background: white; border-radius: 8px; }
+#lg-account .lg-banks button.selected { font-weight: 560; }
+#lg-account .lg-banks [data-no-bank] { grid-column: 1/-1; text-align: center; align-self: center; }
+@media (max-height: 740px) {
+  #lg-account .ac-picker { padding-top: 10px; gap: 8px; }
+  #lg-account .lg-banks { grid-auto-rows: 62px; height: 202px; }
+}
+@media (max-width: 570px) {
+  #lg-account .ac-main { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  #lg-account .ac-groups { flex-wrap: wrap; }
+  #lg-account .ac-groups button { min-width: 56px; }
+  #lg-account .lg-banks { grid-template-columns: repeat(auto-fill,minmax(78px,1fr)); }
+}

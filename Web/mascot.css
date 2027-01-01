@@ -1,0 +1,60 @@
+/* A single local vector illustration, only on the empty conversation screen. */
+.grain-pal{
+  display:none;position:relative;align-self:center;flex:none;
+  width:clamp(126px,19.5vh,182px);aspect-ratio:10/9;
+  margin:0 0 clamp(7px,1.5vh,18px);border-radius:45%;
+  -webkit-tap-highlight-color:transparent;color:#755127
+}
+.ai-empty .grain-pal{display:block}
+.grain-pal svg{display:block;width:100%;height:100%;pointer-events:none;overflow:visible}
+.grain-pal :is(g,path,ellipse){transform-box:view-box}
+[data-theme=dark] .grain-pal{color:#000}
+[data-theme=dark] .pal-shadow{opacity:.65}
+.grain-pal .pal-face{transition:transform .24s ease-out}
+.pal-shadow{transform-origin:100px 164px;animation:pal-ground 4.4s ease-in-out infinite}
+.pal-breathe{transform-origin:100px 153px;animation:pal-breath 4.4s ease-in-out infinite}
+.pal-wheat{transform-origin:95px 57px;animation:pal-nod 4.4s ease-in-out infinite}
+.pal-eyes{transform-origin:100px 111px;animation:pal-blink 6.2s linear infinite}
+.pal-tilt{transform-origin:100px 148px;transition:transform .32s ease}
+.grain-pal:hover .pal-tilt{transform:rotate(-4deg)}
+.grain-pal .pal-laugh,.grain-pal .pal-stars{opacity:0}
+.pal-hello .pal-laugh,.pal-hello .pal-stars{opacity:1}
+.pal-hello .pal-eyes,.pal-hello .pal-smile{opacity:0}
+.pal-hello .pal-hop{transform-origin:100px 162px;animation:pal-bounce .86s ease-in-out}
+.pal-hello .pal-tilt{transform:rotate(-6deg)}
+.pal-hello .pal-arm{transform-origin:150px 115px;animation:pal-wave 1.1s both}
+.pal-hello .pal-stars{transform-origin:100px 95px;animation:pal-spark 1.14s ease-out both}
+@keyframes pal-breath{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(.991,1.034)}
+}
+@keyframes pal-ground{50%{transform:scaleX(.94)}}
+@keyframes pal-nod{
+  0%,100%{transform:rotate(2deg)}
+  54%{transform:rotate(-5deg)}
+}
+@keyframes pal-blink{
+  0%,29%,32%,90%,93%,100%{transform:scaleY(1)}
+  30.4%,30.8%,91.4%,91.8%{transform:scaleY(.13)}
+}
+@keyframes pal-bounce{
+  0%,100%{transform:translateY(0)}
+  13%{transform:scale(1.04,.94)}
+  36%{transform:translateY(-13px) scale(.98,1.025)}
+  57%{transform:scale(1.035,.965)}
+  75%{transform:translateY(-3px)}
+}
+@keyframes pal-wave{
+  0%,100%{transform:rotate(0)}
+  20%,50%,80%{transform:rotate(-110deg)}
+  35%,65%{transform:rotate(-71deg)}
+}
+@keyframes pal-spark{
+  0%{opacity:0;transform:scale(.72)}
+  26%,68%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.1)}
+}
+@media(prefers-reduced-motion:reduce){
+  .grain-pal .pal-tilt,.grain-pal .pal-face{transform:none!important}
+  .pal-hello .pal-arm{transform:rotate(-95deg)}
+}

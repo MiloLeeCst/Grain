@@ -1,0 +1,141 @@
+.home-page { --card-gap:21px; --card-inset:24px }
+.home-page .page-head { margin:9px 0 25px }
+.home-page h1 { display:flex; gap:12px; align-items:center; font-size:30px; letter-spacing:.3px }
+.greet-icon { display:flex; color:#e3a036 }
+.greet-icon svg { fill:#ffda81; stroke-width:1.65 }
+.date-label { color:var(--muted); margin-top:6px; font-variant-numeric:tabular-nums }
+.date-label span::before { content:'·'; margin:0 11px; color:var(--faint) }
+.home-page .page-head .btn { height:43px; padding-inline:19px; border-radius:12px }
+.home-page .page-head .btn:not(.primary) svg { color:var(--accent) }
+
+/* Both pictures have a 3:1 canvas. Keep the sprout and sky visible on resize. */
+.overview {
+  position:relative; overflow:hidden; background:var(--paper); border-color:#eadfc87a;
+  color:#283f33; height:clamp(198px,26.7vh,266px); display:flex; align-items:center;
+  isolation:isolate; border-radius:calc(var(--radius) + 2px);
+}
+.landscape {
+  position:absolute; inset:0; z-index:-1;
+  -webkit-mask-image:linear-gradient(to right,transparent 35%,#0001 47%,#000 69%);
+  mask-image:linear-gradient(to right,transparent 35%,#0001 47%,#000 69%);
+}
+.landscape::before {
+  content:''; position:absolute; right:0; top:0; height:100%; aspect-ratio:3;
+  background:var(--scenery) right center / cover no-repeat;
+  -webkit-mask-image:linear-gradient(to right,transparent,black 22%);
+  mask-image:linear-gradient(to right,transparent,black 22%);
+}
+.totals { display:flex; align-items:stretch; width:55%; min-width:437px; margin:0 0 0 3.6% }
+.sum { width:50%; min-width:0; position:relative; padding-right:2%; container-type:inline-size }
+.sum + .sum { padding-left:4.9%; border-left:1px solid #7868312e }
+.sum-label { display:flex; align-items:center; font-size:14px; font-weight:540; gap:9px; color:#596650 }
+.sum-label i { display:grid; place-items:center; width:25px; height:25px; border-radius:50%; transform:rotate(45deg) }
+.flow-expense { color:#b36124; background:#ffe4ba }
+.flow-income { color:#267354; background:#cfebd4 }
+.sum-label svg { stroke-width:2.45 }
+.sum-value {
+  display:flex; align-items:baseline; margin:11px 0 14px; height:clamp(43px,4.74vw,56px); letter-spacing:-.02em;
+  font:620 clamp(13px,min(4vw,calc(97cqi / (.615 * var(--len) + 1.95))),48px)/1.18 var(--round);
+  font-variant-numeric:tabular-nums; align-content:center; flex-wrap:wrap;
+}
+.sum-value span { font-size:.63em; font-weight:535; margin-right:.16em }
+.sum-value small { font-size:.72em; letter-spacing:-.015em }
+.sum-month { display:flex; align-items:baseline; gap:4px 10px; font-size:13px; color:#62705b; flex-wrap:wrap }
+.sum-month b { color:#364d3d; font:560 16px/1.4 var(--round); font-variant-numeric:tabular-nums }
+#privacy-eye { position:absolute; right:15px; top:14px; color:#3d634f; background:#ffffffa3; border-radius:50%; width:32px; height:32px; -webkit-backdrop-filter:blur(9px); backdrop-filter:blur(9px) }
+#privacy-eye:hover { background:#fffffff0 }
+[data-theme=dark] .overview { color:#f6faf7; border-color:#283f47 }
+[data-theme=dark] .sum + .sum { border-color:#add9da38 }
+[data-theme=dark] :is(.sum-label,.sum-month) { color:#c0d8db }
+[data-theme=dark] .sum-month b { color:#e0f0f4 }
+[data-theme=dark] .flow-expense { color:#ffd195; background:#7c523872 }
+[data-theme=dark] .flow-income { color:#a3eabd; background:#24634f94 }
+[data-theme=dark] #privacy-eye { color:#d4ecff; background:#1f40578f }
+[data-theme=dark] #privacy-eye:hover { background:#365669 }
+
+/* Seven-day agenda & latest entries */
+.home-grid { display:grid; grid-template-columns:1.045fr 1fr; gap:var(--card-gap); margin-top:var(--card-gap) }
+.home-card { display:flex; flex-direction:column; padding:var(--card-inset); min-height:clamp(365px,calc(73.3vh - 190px),520px) }
+.panel-title,.panel-title h2,.panel-title button,.home-empty button { display:flex; align-items:center }
+.panel-title { gap:12px; margin-bottom:19px }
+.panel-title h2 { gap:10px; font-size:17px; letter-spacing:.2px }
+.panel-title h2 i { display:grid; place-items:center; width:32px; height:32px; border-radius:11px; background:var(--accent-soft); color:var(--accent) }
+.home-bills h2 i { color:var(--orange); background:var(--amber-soft) }
+.panel-title button { color:var(--muted); gap:3px; font-size:13px; padding:4px 0 }
+.panel-title [data-go] { margin-left:auto }
+.panel-title .all-days { font-size:12px; color:var(--accent); padding:4px 8px; background:var(--accent-soft); border-radius:8px }
+.panel-title button:hover { color:var(--accent) }
+.day-picker { display:grid; grid-template-columns:repeat(7,1fr); gap:5px }
+.day-pill {
+  display:grid; place-items:center; padding:8px 0 5px; gap:5px; border-radius:14px;
+  font-size:12px; color:var(--muted); position:relative;
+}
+.day-pill strong { color:var(--text); font:580 18px/22px var(--round); font-variant-numeric:tabular-nums }
+.day-pill:hover { background:var(--soft) }
+.day-pill.today { background:var(--accent-soft); color:var(--accent); font-weight:550 }
+.day-pill.today strong { color:inherit }
+.day-pill[aria-pressed=true] { background:var(--primary-fill); color:var(--primary-fg) }
+.day-pill[aria-pressed=true] strong { color:inherit }
+.day-dots { height:5px; display:flex; align-items:center; gap:3px }
+.day-dots i { width:4px; height:4px; border-radius:50%; background:var(--cal-color) }
+.day-pill[aria-pressed=true] i { background:currentColor }
+.agenda-entries { margin-top:12px; padding:5px 0 0; border-top:1px solid var(--line) }
+.agenda-event {
+  display:flex; align-items:center; text-align:left; gap:12px; width:100%;
+  min-height:58px; padding:7px 8px 7px 0; border-radius:10px;
+}
+.agenda-event:hover { background:var(--soft) }
+.agenda-event>svg,.agenda-event small { color:var(--muted) }
+.agenda-event .when { width:56px; text-align:center; flex:none; font-variant-numeric:tabular-nums }
+.agenda-event .what { display:grid; align-content:center; position:relative; padding-left:16px; min-height:36px; flex:1; min-width:0 }
+.agenda-event .what::before { content:''; position:absolute; inset:0 auto 0 0; width:4px; border-radius:4px; background:var(--cal-color) }
+.agenda-event b,.agenda-event small { display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.agenda-event b { font-weight:560 }
+.agenda-event small { margin-top:2px; font-size:12px }
+.agenda-event .when small { font-size:11px }
+.agenda-event.past { color:var(--muted) }
+.agenda-event.past .what::before { opacity:.5 }
+.agenda-event.live .what small { color:var(--accent); font-weight:550 }
+.agenda-event small svg { vertical-align:-1.5px }
+.home-empty { display:flex; align-items:center; justify-content:center; flex-direction:column; flex:1; padding:14px 0; color:var(--muted) }
+.home-empty img { width:clamp(142px,22vh,200px); aspect-ratio:1.5; object-fit:contain; margin:-8px auto -2px }
+.home-bills .home-empty img { width:clamp(162px,24.5vh,226px) }
+.home-empty p { margin:8px 0 13px; font-size:14px }
+.home-empty button { gap:4px; color:var(--accent); font-weight:550; font-size:13px; padding:7px 13px; background:var(--accent-soft); border-radius:10px }
+.home-empty button:hover { background:var(--active) }
+.home-bills .panel-title { margin-bottom:10px }
+.home-card .latest .lg-row { padding-inline:3px; min-height:64px }
+.home-card .latest .lg-amount { font:600 16px/1.4 var(--round); font-variant-numeric:tabular-nums }
+@media(max-width:1140px) {
+  .home-page { --card-inset:19px; --card-gap:17px }
+  .totals { min-width:0; width:58% }
+  .panel-title { gap:8px }
+  .panel-title h2 { font-size:16px; gap:7px }
+  .home-card .latest .lg-amount { font-size:15px }
+}
+@media(max-height:810px) {
+  .home-page { --card-inset:18px; --card-gap:16px }
+  .home-page .page-head { margin:1px 0 18px }
+  .home-page h1 { font-size:27px }
+  .date-label { margin-top:3px; font-size:13px }
+  .overview { height:clamp(163px,25vh,193px) }
+  .sum-value { font-size:clamp(13px,min(3.5vw,calc(97cqi / (.615 * var(--len) + 1.95))),39px); margin:7px 0 11px; height:42px }
+  .home-card { min-height:clamp(320px,calc(75vh - 162px),460px) }
+  .home-card .panel-title { margin-bottom:10px }
+  .home-bills .panel-title { margin-bottom:5px }
+  .day-pill { gap:3px; padding:6px 0 4px }
+  .home-empty { padding:5px 0 }
+  .home-empty p { margin:5px 0 10px }
+  .home-empty img { width:136px }
+  .home-bills .home-empty img { width:156px }
+  .home-card .latest .lg-row,.agenda-event { padding-block:6px; min-height:52px }
+  .agenda-entries { margin-top:9px; padding-top:3px }
+}
+@media(max-height:680px) {
+  #main:has(.home-page) { padding-block:28px 18px }
+  .home-page .page-head { margin:0 0 15px }
+  .home-page { --card-gap:14px; --card-inset:16px }
+  .agenda-event { min-height:50px; padding-block:4px }
+  .agenda-entries { margin-top:6px }
+  .home-card .latest .lg-row { min-height:50px; padding-block:5px }
+}
